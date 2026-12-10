@@ -1,0 +1,23 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: electronuserland/builder:wine
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install
+      - run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+      - run: npx electron-builder --linux --win
+      - run: node make-manifest.js "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/"
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.AppImage
+            dist/*portable.exe
+            dist/*.zip
+            dist/latest.json

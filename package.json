@@ -1,0 +1,73 @@
+{
+ "name": "dms-table",
+ "version": "1.9.0",
+ "description": "Campaign toolkit for tabletop RPGs: NPCs, settlements, shops, guilds, maps, characters and player sharing",
+ "author": "DM <dm@example.com>",
+ "license": "MIT",
+ "main": "main.js",
+ "build": {
+  "appId": "local.dmstable",
+  "productName": "DMs Table",
+  "files": [
+   "main.js",
+   "preload.js",
+   "server.js",
+   "pdfimport.js",
+   "index.html",
+   "icon.png",
+   "fonts/**"
+  ],
+  "linux": {
+   "target": "AppImage",
+   "category": "Game",
+   "icon": "icon.png",
+   "artifactName": "DMs-Table-${version}-x86_64.AppImage"
+  },
+  "win": {
+   "target": [
+    {
+     "target": "portable",
+     "arch": [
+      "x64"
+     ]
+    },
+    {
+     "target": "zip",
+     "arch": [
+      "x64"
+     ]
+    }
+   ],
+   "icon": "icon.png",
+   "signAndEditExecutable": false,
+   "artifactName": "DMs-Table-${version}-windows-x64.${ext}"
+  },
+  "nsis": {
+   "oneClick": false,
+   "allowToChangeInstallationDirectory": true,
+   "perMachine": false,
+   "artifactName": "DMs-Table-Setup-${version}.exe"
+  },
+  "portable": {
+   "artifactName": "DMs-Table-${version}-portable.exe"
+  }
+ },
+ "devDependencies": {
+  "electron": "^45.4.1",
+  "electron-builder": "^26.18.0"
+ },
+ "updateUrl": "https://github.com/deathnote91192-lang/DMs-table/releases/latest/download/latest.json",
+ "dependencies": {
+  "pdf-lib": "^1.17.1"
+ },
+ "scripts": {
+  "start": "electron .",
+  "build": "electron-builder --linux --win",
+  "manifest": "node make-manifest.js"
+ },
+ "repository": {
+  "type": "git",
+  "url": "git+https://github.com/deathnote91192-lang/DMs-table.git"
+ },
+ "homepage": "https://github.com/deathnote91192-lang/DMs-table"
+}
